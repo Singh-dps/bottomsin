@@ -1,0 +1,34 @@
+# ── Secrets (NEVER commit these) ──
+.env
+.fyers_token
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ──
+.venv/
+venv/
+env/
+
+# ── Database ──
+data/storage/db_files/*.db
+
+# ── Logs ──
+data/storage/*.log
+*.log
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo

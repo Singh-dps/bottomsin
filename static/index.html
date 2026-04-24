@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BottomSin | Market Regime Detection</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🔻</span>
+                <h1>BottomSin</h1>
+            </div>
+            <div class="header-controls">
+                <span id="lastUpdated" class="last-updated">Updating...</span>
+                <button id="refreshBtn" class="refresh-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content (Hidden until loaded) -->
+        <main id="mainContent" class="hidden">
+            <!-- Hero Section: Current Regime -->
+            <section class="hero-regime" id="heroRegime">
+                <div class="regime-badge" id="regimeBadge">NORMAL</div>
+                <h2 id="regimeTitle">Market is Normal</h2>
+                <p id="regimeDesc">No extreme conditions detected at this time.</p>
+            </section>
+
+            <!-- Global Markets Section -->
+            <section class="global-markets-section" id="globalSection">
+                <div class="global-header">
+                    <h3>🌍 Global Markets</h3>
+                    <div class="global-meta">
+                        <span class="overnight-badge" id="overnightBadge">NEUTRAL</span>
+                        <span class="contagion-label" id="contagionLabel">Contagion: 0/100</span>
+                    </div>
+                </div>
+                <div class="global-strip" id="globalStrip">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Commodities Section -->
+            <section class="commodities-section" id="commoditiesSection">
+                <div class="global-header">
+                    <h3>🛢️ Commodities</h3>
+                    <div class="global-meta">
+                        <span class="overnight-badge" id="commoditySignalBadge">NEUTRAL</span>
+                    </div>
+                </div>
+                <div class="global-strip" id="commodityStrip">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Cards Grid -->
+            <section class="cards-grid">
+                
+                <!-- 1. BlackSwan Card -->
+                <div class="glass-card detector-card" id="cardBlackSwan">
+                    <div class="card-header">
+                        <h3>🚨 Black Swan</h3>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="card-body">
+                        <div class="empty-state" id="emptyBlackSwan">No events detected</div>
+                        <ul class="event-list" id="listBlackSwan"></ul>
+                    </div>
+                </div>
+
+                <!-- 2. Top Card -->
+                <div class="glass-card detector-card" id="cardTop">
+                    <div class="card-header">
+                        <h3>🔺 Market Top</h3>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="card-body">
+                        <div class="score-row">
+                            <span class="score-label">Criteria Met</span>
+                            <span class="score-value" id="topCriteria">0/6</span>
+                        </div>
+                        <ul class="event-list" id="listTop"></ul>
+                    </div>
+                </div>
+
+                <!-- 3. Breakdown Card -->
+                <div class="glass-card detector-card" id="cardBreakdown">
+                    <div class="card-header">
+                        <h3>⚡ Breakdown</h3>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="card-body">
+                        <div class="score-row">
+                            <span class="score-label">Criteria Met</span>
+                            <span class="score-value" id="breakdownCriteria">0/6</span>
+                        </div>
+                        <ul class="event-list" id="listBreakdown"></ul>
+                    </div>
+                </div>
+
+                <!-- 4. Crash Gate Card -->
+                <div class="glass-card detector-card" id="cardCrash">
+                    <div class="card-header">
+                        <h3>🔻 Crash Gate</h3>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="card-body">
+                        <div class="score-row">
+                            <span class="score-label">Criteria Met</span>
+                            <span class="score-value" id="crashCriteria">0/5</span>
+                        </div>
+                        <ul class="event-list" id="listCrash"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Action Signal (Shows only if Crash active or Force mode) -->
+            <section class="bottom-signal-container" id="bottomSignalContainer">
+                <div class="glass-card bottom-card">
+                    <div class="bottom-header">
+                        <div class="bottom-title">
+                            <h3>Bottom Detection Score</h3>
+                            <span id="bottomActionBadge" class="action-badge">NO SIGNAL</span>
+                        </div>
+                        <div class="bottom-big-score" id="bottomGlobalScore">0</div>
+                    </div>
+                    <div class="bottom-body">
+                        <!-- Progress Bars -->
+                        <div class="score-bars">
+                            <div class="score-bar-container">
+                                <div class="bar-labels">
+                                    <span>Technical (40%)</span>
+                                    <span id="scoreTechVal" class="mono">0.0</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" id="barTech"></div></div>
+                            </div>
+                            <div class="score-bar-container">
+                                <div class="bar-labels">
+                                    <span>Fundamental (35%)</span>
+                                    <span id="scoreFundVal" class="mono">0.0</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" id="barFund"></div></div>
+                            </div>
+                            <div class="score-bar-container">
+                                <div class="bar-labels">
+                                    <span>Sentiment (25%)</span>
+                                    <span id="scoreSentVal" class="mono">0.0</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" id="barSent"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Action Recommendations -->
+                        <div class="action-recommendation" id="actionPanel">
+                            <h4>Recommended Action</h4>
+                            <p id="actionDesc">No clear bottom signal yet.</p>
+                            <p id="actionDeploy" class="deploy-text hidden"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loader -->
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p>Analyzing Market Regimes...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div id="errorState" class="error-container hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h2>Failed to load market data</h2>
+            <p id="errorMsgText">Check if backend is running.</p>
+            <button id="retryBtn" class="primary-btn">Retry</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

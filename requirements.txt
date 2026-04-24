@@ -1,0 +1,50 @@
+# BottomSin — Indian Market Bottom Detection Engine
+# Core
+python-dotenv==1.1.0
+pyyaml==6.0.2
+pydantic==2.11.1
+
+# Data Fetching
+yfinance==0.2.54
+jugaad-data==0.33.1
+nsepython==2.8
+requests==2.32.3
+feedparser==6.0.11
+beautifulsoup4==4.13.4
+
+# Technical Analysis
+pandas==2.2.3
+numpy<2.0.0
+
+# NLP / Sentiment
+vaderSentiment==3.3.2
+transformers==4.51.3
+torch==2.6.0
+
+# Social Media
+praw==7.8.1
+
+# Google Trends
+pytrends==4.9.2
+
+# Database
+sqlalchemy==2.0.40
+
+# Visualization / Dashboard
+plotly==6.0.1
+streamlit==1.44.1
+mplfinance==0.12.10b0
+
+# Alerts
+python-telegram-bot==22.0
+
+# Scheduling
+apscheduler==3.11.0
+
+# Backtesting
+vectorbt==0.26.2
+
+# Charts / Reports
+reportlab==4.3.1
+fastapi==0.110.0
+uvicorn==0.29.0
